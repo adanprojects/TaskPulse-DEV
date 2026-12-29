@@ -27,3 +27,8 @@ src/tests/reports/
 *.njsproj
 *.sln
 *.sw?
+
+# Local environment values (the example contains placeholders only)
+.env
+.env.*
+!.env.example

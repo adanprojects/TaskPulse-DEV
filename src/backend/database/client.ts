@@ -1,14 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 
-// Define the Supabase URL and key with fallback values
-const supabaseUrl = "https://haghjmyeiaeubrfkuqts.supabase.co";
-const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhZ2hqbXllaWFldWJyZmt1cXRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDA0MTg3MzgsImV4cCI6MjA1NTk5NDczOH0.vlgh-ZBtiFx62I5h5ojFBfAIx4z2mHy-TUsteFo2CH4";
+// Vite embeds these values in the browser bundle. Use only a public/anon key;
+// never put a Supabase service-role key or another secret in VITE_ variables.
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
 
-// Validate configuration
 if (!supabaseUrl || !supabaseKey) {
-  console.error("Missing Supabase URL or key!");
-  throw new Error("Supabase configuration is incomplete. Please check your environment variables.");
+  throw new Error("Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY. See README.md.");
 }
 
 // Updated client configuration options without custom headers
