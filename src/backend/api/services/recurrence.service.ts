@@ -1,8 +1,4 @@
-import { 
-  addDays, addWeeks, addMonths, addYears, 
-  isBefore, parseISO, startOfDay, isAfter,
-  format 
-} from 'date-fns';
+import { addDays, addWeeks, addMonths, addYears, parseISO, isAfter } from 'date-fns';
 
 export interface RecurrenceConfig {
   pattern: 'daily' | 'weekly' | 'monthly' | 'yearly';
@@ -54,17 +50,20 @@ export const getNextOccurrenceDate = (
           return index !== -1 ? index : dayMap[normalizedDay];
         }).filter(index => index !== undefined).sort((a, b) => a - b);
 
+        // Invalid selections must not produce an Invalid Date.
+        if (selectedDayIndices.length === 0) return null;
+
         // Find the next day in the current week
         let nextDay = selectedDayIndices.find(day => day > currentDay);
         
         if (nextDay !== undefined) {
           // Next occurrence is in the current week
-          nextDate = addDays(startOfDay(baseDate), nextDay - currentDay);
+          nextDate = addDays(baseDate, nextDay - currentDay);
         } else {
           // Next occurrence is in the next week
           const firstDayNextWeek = selectedDayIndices[0];
           const daysUntilNextWeek = 7 - currentDay + firstDayNextWeek;
-          nextDate = addDays(startOfDay(baseDate), daysUntilNextWeek);
+          nextDate = addDays(baseDate, daysUntilNextWeek);
         }
       } else {
         // Simple weekly recurrence
