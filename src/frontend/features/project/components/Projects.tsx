@@ -111,9 +111,9 @@ export const Projects: React.FC = () => {
           {projects.map((project) => {
             // Ensure we have all required fields with defaults if necessary
             const projectForCard = {
-              status: 'active' as 'active',
+              status: 'active' as const,
               progress: 0,
-              priority: 'medium' as 'medium',
+              priority: 'medium' as const,
               ...project,
             };
             

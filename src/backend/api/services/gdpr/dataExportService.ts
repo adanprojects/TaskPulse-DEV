@@ -3,20 +3,20 @@ import { supabase } from '../../../database/client';
 export interface UserDataExport {
   exportDate: string;
   userId: string;
-  profile: any;
-  tasks: any[];
-  events: any[];
-  notes: any[];
-  projects: any[];
-  files: any[];
-  aiConversations: any[];
-  aiMessages: any[];
-  eventSuggestions: any[];
-  taskSuggestions: any[];
-  suggestionFeedback: any[];
-  googleCalendarTokens: any[];
-  userSettings: any[];
-  timeLogs: any[];
+  profile: Record<string, unknown>;
+  tasks: unknown[];
+  events: unknown[];
+  notes: unknown[];
+  projects: unknown[];
+  files: unknown[];
+  aiConversations: unknown[];
+  aiMessages: unknown[];
+  eventSuggestions: unknown[];
+  taskSuggestions: unknown[];
+  suggestionFeedback: unknown[];
+  googleCalendarTokens: unknown[];
+  userSettings: unknown[];
+  timeLogs: unknown[];
 }
 
 export const exportUserData = async (): Promise<UserDataExport> => {

@@ -1189,7 +1189,7 @@ export class AIHelpers {
         '[data-testid="chat-input"]'
       ]
       
-      let chatInput: any = null
+      let chatInput = null
       for (const selector of chatInputSelectors) {
         try {
           if (this.page.isClosed()) break

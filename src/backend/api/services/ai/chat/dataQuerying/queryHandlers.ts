@@ -89,8 +89,8 @@ export const handleUserDataQuery = async (
       } else if (QUERY_KEYWORDS.event.some(keyword => lowercaseQuery.includes(keyword))) {
         try {
           // Determine the date range for the query
-          let queryStartDate = targetDate || startDate;
-          let queryEndDate = targetDate || endDate;
+          const queryStartDate = targetDate || startDate;
+          const queryEndDate = targetDate || endDate;
           
           // For month queries, don't filter by upcoming/past - show all events in that month
           let filters: string[] = [];

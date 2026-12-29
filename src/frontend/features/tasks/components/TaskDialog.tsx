@@ -173,7 +173,7 @@ export function TaskDialog({ task, open, onOpenChange, onSave }: TaskDialogProps
   const calculateReminderTime = (option: string): string | null => {
     if (!dueDate || option === "none") return null;
     
-    let reminderDate = new Date(dueDate);
+    const reminderDate = new Date(dueDate);
     
     switch (option) {
       case "at_time":

@@ -19,7 +19,7 @@ export async function hasGoogleCalendarConnected(): Promise<boolean> {
     const { data, error } = await supabase
       .from('google_calendar_tokens')
       .select('id')
-      .eq('user_id', user.id as any)
+      .eq('user_id', user.id)
       .limit(1);
 
     if (error) {
@@ -50,7 +50,7 @@ export async function getConnectedCalendars(): Promise<any[]> {
     const { data, error } = await supabase
       .from('google_calendar_tokens')
       .select('*')
-      .eq('user_id', user.id as any);
+      .eq('user_id', user.id);
 
     if (error) {
       console.error('Error fetching connected calendars:', error);

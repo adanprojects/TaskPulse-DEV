@@ -134,7 +134,7 @@ export function extractProjectInfo(query: string): { projectName: string | null;
   for (const { pattern, projectIndex, itemIndex } of PROJECT_PATTERNS) {
     const match = query.match(pattern);
     if (match && match[projectIndex]) {
-      let extractedName = match[projectIndex].trim();
+      const extractedName = match[projectIndex].trim();
       
       // Clean up common words that might be captured
       const stopWords = ['my', 'the', 'a', 'an', 'this', 'that', 'these', 'those', 'all', 'some', 'any'];
@@ -188,7 +188,7 @@ export function parseDateFromQuery(query: string): {
   let targetDate: string | null = null;
   let startDate: string | null = null;
   let endDate: string | null = null;
-  let dateFilters: string[] = [];
+  const dateFilters: string[] = [];
   
   const lowercaseQuery = query.toLowerCase();
   let monthMatch: RegExpMatchArray | null = null;

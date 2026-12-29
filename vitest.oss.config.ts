@@ -8,6 +8,7 @@ export default defineConfig({
     include: [
       'src/tests/unit/recurrence.service.test.ts',
       'src/tests/unit/supabase-config.test.ts',
+      'src/tests/unit/timer-integration.test.ts',
     ],
   },
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },

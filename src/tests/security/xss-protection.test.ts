@@ -339,7 +339,7 @@ describe('XSS Protection Security Tests', () => {
     // Act & Assert
     complexPayloads.forEach(payload => {
       // Advanced sanitization - more thorough cleaning
-      let sanitized = payload
+      const sanitized = payload
         .replace(/data:text\/html[^>]*/gi, '')
         .replace(/\\u[\da-f]{4}/gi, '')
         .replace(/%[0-9a-f]{2}/gi, '')

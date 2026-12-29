@@ -2,6 +2,13 @@ import { useState, useCallback, useEffect } from "react";
 import { useToast } from "@/frontend/hooks/use-toast";
 import * as fileService from "@/backend/api/services/file.service";
 
+function errorMessage(error: unknown): string | undefined {
+  if (typeof error === "object" && error !== null && "message" in error && typeof error.message === "string") {
+    return error.message;
+  }
+  return undefined;
+}
+
 export function useFiles(options?: {
   project_id?: string;
   task_id?: string;
@@ -24,12 +31,12 @@ export function useFiles(options?: {
         event_id: options?.event_id,
       });
       setFiles(fetchedFiles);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error loading files:", err);
-      setError(err);
+      setError(err instanceof Error ? err : new Error(errorMessage(err) || "Failed to load files."));
       toast({
         title: "Error loading files",
-        description: err.message || "Failed to load files. Please try again.",
+        description: errorMessage(err) || "Failed to load files. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -59,11 +66,11 @@ export function useFiles(options?: {
       });
       
       return uploadedFile;
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error uploading file:", err);
       toast({
         title: "Upload failed",
-        description: err.message || "Failed to upload your file. Please try again.",
+        description: errorMessage(err) || "Failed to upload your file. Please try again.",
         variant: "destructive",
       });
       throw err;
@@ -85,11 +92,11 @@ export function useFiles(options?: {
       });
       
       return true;
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error deleting file:", err);
       toast({
         title: "Delete failed",
-        description: err.message || "Failed to delete the file. Please try again.",
+        description: errorMessage(err) || "Failed to delete the file. Please try again.",
         variant: "destructive",
       });
       return false;
@@ -102,7 +109,7 @@ export function useFiles(options?: {
   const getDownloadUrl = useCallback(async (fileId: string) => {
     try {
       return await fileService.getFileDownloadUrl(fileId);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error getting download URL:", err);
       toast({
         title: "Error",
@@ -129,11 +136,11 @@ export function useFiles(options?: {
       });
       
       return updatedFile;
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(`Error attaching file to ${entityType}:`, err);
       toast({
         title: "Operation failed",
-        description: err.message || `Failed to attach file to ${entityType}.`,
+        description: errorMessage(err) || `Failed to attach file to ${entityType}.`,
         variant: "destructive",
       });
       throw err;
@@ -158,11 +165,11 @@ export function useFiles(options?: {
       });
       
       return updatedFile;
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(`Error detaching file from ${entityType}:`, err);
       toast({
         title: "Operation failed",
-        description: err.message || `Failed to detach file from ${entityType}.`,
+        description: errorMessage(err) || `Failed to detach file from ${entityType}.`,
         variant: "destructive",
       });
       throw err;

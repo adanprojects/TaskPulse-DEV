@@ -147,14 +147,14 @@ export function EventForm({ onSuccess, onCancel, event, initialProjectId, onDele
             await updateEvent(event.id, {
               ...eventData,
               updateMode: recurrenceUpdateMode
-            } as any);
+            });
             successMessage = `Your recurring event has been updated${recurrenceUpdateMode === 'all' ? ' along with all future instances' : ''}.`;
           } else if (isRecurringChild && recurrenceUpdateMode === 'all' && event.parentId) {
             // If updating all from a child, update the parent instead
             await updateEvent(event.parentId, {
               ...eventData,
               updateMode: 'all'
-            } as any);
+            });
             successMessage = "This and all future instances of the recurring event have been updated.";
           } else {
             // Just update this single instance

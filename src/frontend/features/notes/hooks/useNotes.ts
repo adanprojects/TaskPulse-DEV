@@ -1,14 +1,19 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useToast } from "@/frontend/hooks/use-toast";
-import { getCurrentUser } from "@/shared/utils/authUtils";
+import { getCurrentUser, type AuthenticatedUser } from "@/shared/utils/authUtils";
 import * as notesService from "@/backend/api/services/notes.service";
+import type { Project } from "@/backend/database/schema";
 import * as projectService from "@/backend/api/services/project.service";
+
+function noteProject(project: Project | undefined): notesService.NoteWithProject["project_data"] {
+  return project ? { id: project.id, name: project.name, color: project.color ?? null } : null;
+}
 
 // --- Hook returns all relevant state and functions to manage notes
 export function useNotes() {
   const [notes, setNotes] = useState<notesService.NoteWithProject[]>([]);
-  const [projects, setProjects] = useState<any[]>([]);
-  const [user, setUser] = useState<any>(null);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [user, setUser] = useState<AuthenticatedUser | null>(null);
   const [selectedProject, setSelectedProject] = useState<string>("all");
   const [loading, setLoading] = useState(true);
 
@@ -49,14 +54,14 @@ export function useNotes() {
     }
   };
 
-  const loadNotes = async () => {
+  const loadNotes = useCallback(async () => {
     try {
       const notesData = await notesService.getUserNotes();
       setNotes(notesData);
     } catch (error) {
       console.error("Error fetching notes:", error);
     }
-  };
+  }, []);
 
   const addNote = async (newNote: string) => {
     if (!newNote.trim() || !user) return;
@@ -74,7 +79,7 @@ export function useNotes() {
       const noteWithProject: notesService.NoteWithProject = {
         ...createdNote,
         project_data: selectedProject !== 'all' && selectedProject ? 
-          projects.find(p => p.id === selectedProject) : null
+          noteProject(projects.find(p => p.id === selectedProject)) : null
       };
       
       setNotes([noteWithProject, ...notes]);
@@ -142,7 +147,7 @@ export function useNotes() {
     }
   };
 
-  const startEdit = (note: any) => {
+  const startEdit = (note: notesService.NoteWithProject) => {
     setEditingId(note.id);
     setEditContent(note.content);
     setTimeout(() => {
@@ -189,7 +194,7 @@ export function useNotes() {
               ...note, 
               project: projectId, 
               last_updated: updatedNote.last_updated,
-              project_data: projectData || null
+              project_data: noteProject(projectData)
             }
           : note
       ));
@@ -246,9 +251,7 @@ export function useNotes() {
   };
 
   // Refresh notes - renamed from fetchNotes for consistency
-  const refreshNotes = async () => {
-    await loadNotes();
-  };
+  const refreshNotes = loadNotes;
 
   return {
     notes,

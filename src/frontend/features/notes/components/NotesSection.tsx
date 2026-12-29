@@ -27,7 +27,7 @@ export const NotesSection: React.FC = () => {
 
   // load fresh notes on login
   useEffect(() => {
-    if (user?.id) fetchNotes(user.id);
+    if (user?.id) fetchNotes();
   }, [user, fetchNotes]);
 
   const selectedNote = notes.find(n => n.id === selectedNoteId) || null;
@@ -42,7 +42,7 @@ export const NotesSection: React.FC = () => {
   const handleSaveNew  = async (c: string) => {
     if (!c.trim() || !user?.id) return;
     await addNote(c);
-    fetchNotes(user.id);
+    fetchNotes();
     setNewNoteContent('');
   };
 

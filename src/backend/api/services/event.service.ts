@@ -35,7 +35,8 @@ export function formatEventForFrontend(dbEvent: DatabaseEvent): FrontendEvent {
     reminderSent: dbEvent.reminder_sent || undefined,
     participants: [], // Initialize with empty array
     isRecurring: dbEvent.is_recurring || undefined,
-    recurrencePattern: dbEvent.recurrence_pattern as any || undefined,
+    recurrencePattern: ['daily', 'weekly', 'monthly', 'yearly'].includes(dbEvent.recurrence_pattern ?? '')
+      ? dbEvent.recurrence_pattern as FrontendEvent['recurrencePattern'] : undefined,
     recurrenceDays: dbEvent.recurrence_days as string[] || undefined,
     recurrenceEndDate: dbEvent.recurrence_end_date || undefined,
     recurrenceCount: dbEvent.recurrence_count || undefined,
@@ -61,7 +62,7 @@ export function formatEventForDatabase(event: Partial<FrontendEvent>): DatabaseE
   }
   if (event.isRecurring !== undefined) dbEvent.is_recurring = event.isRecurring;
   if (event.recurrencePattern !== undefined) dbEvent.recurrence_pattern = event.recurrencePattern;
-  if (event.recurrenceDays !== undefined) dbEvent.recurrence_days = event.recurrenceDays as any;
+  if (event.recurrenceDays !== undefined) dbEvent.recurrence_days = event.recurrenceDays;
   if (event.recurrenceEndDate !== undefined) dbEvent.recurrence_end_date = event.recurrenceEndDate;
   if (event.recurrenceCount !== undefined) dbEvent.recurrence_count = event.recurrenceCount;
   if (event.parentId !== undefined) dbEvent.parent_id = event.parentId;
@@ -81,7 +82,7 @@ export async function getEvents(): Promise<FrontendEvent[]> {
   const { data, error } = await supabase
     .from("events")
     .select("*")
-    .eq('user', user.id as any);
+    .eq('user', user.id);
 
   if (error) {
     console.error("Error fetching events:", error);
@@ -112,8 +113,8 @@ export async function getEventById(id: string): Promise<FrontendEvent> {
   const { data, error } = await supabase
     .from("events")
     .select("*")
-    .eq('id', id as any)
-    .eq('user', user.id as any)
+    .eq('id', id)
+    .eq('user', user.id)
     .limit(1);
 
   if (error) {
@@ -157,7 +158,7 @@ export async function createEvent(event: Omit<FrontendEvent, "id">): Promise<Fro
   // Use type casting to fix TypeScript errors
   const { data, error } = await supabase
     .from("events")
-    .insert(newEvent as any)
+    .insert(newEvent)
     .select();
 
   if (error) {
@@ -214,20 +215,20 @@ export async function updateEvent(
   // Determine which events to update based on updateMode
   let query = supabase
     .from("events")
-    .update(updateData as any)
-    .eq('user', user.id as any);
+    .update(updateData)
+    .eq('user', user.id);
 
   if (updateMode === 'this') {
     // Update only this specific event
-    query = query.eq('id', id as any);
+    query = query.eq('id', id);
   } else {
     // Update all events in the series (parent and all instances)
     // First, get the event to determine if it's a parent or instance
     const { data: eventData, error: fetchError } = await supabase
       .from("events")
       .select("parent_id")
-      .eq('id', id as any)
-      .eq('user', user.id as any)
+      .eq('id', id)
+      .eq('user', user.id)
       .single();
 
     if (fetchError) {
@@ -282,8 +283,8 @@ export async function deleteEvent(
   const { data: eventData, error: fetchError } = await supabase
     .from("events")
     .select("google_event_id, parent_id")
-    .eq('id', id as any)
-    .eq('user', user.id as any)
+    .eq('id', id)
+    .eq('user', user.id)
     .single();
 
   if (fetchError) {
@@ -305,11 +306,11 @@ export async function deleteEvent(
   let query = supabase
     .from("events")
     .delete()
-    .eq('user', user.id as any);
+    .eq('user', user.id);
 
   if (deleteMode === 'this') {
     // Delete only this specific event
-    query = query.eq('id', id as any);
+    query = query.eq('id', id);
   } else {
     // Delete all events in the series (parent and all instances)
     const parentId = eventData?.parent_id || id;
@@ -340,7 +341,7 @@ export async function getGoogleCalendarEvents(): Promise<FrontendEvent[]> {
   const { data, error } = await supabase
     .from("events")
     .select("*")
-    .eq('user', user.id as any)
+    .eq('user', user.id)
     .eq('source', 'google');
 
   if (error) {
@@ -387,7 +388,7 @@ export async function createRecurringEvent(event: Omit<FrontendEvent, "id">): Pr
     reminder_sent: false,
     is_recurring: true,
     recurrence_pattern: event.recurrencePattern || null,
-    recurrence_days: event.recurrenceDays as any || null,
+    recurrence_days: event.recurrenceDays || null,
     recurrence_end_date: event.recurrenceEndDate || null,
     recurrence_count: event.recurrenceCount || null,
     parent_id: null // This is the parent event
@@ -398,7 +399,7 @@ export async function createRecurringEvent(event: Omit<FrontendEvent, "id">): Pr
   // Use type casting to fix TypeScript errors
   const { data, error } = await supabase
     .from("events")
-    .insert(newEvent as any)
+    .insert(newEvent)
     .select();
 
   if (error) {
@@ -487,7 +488,7 @@ export const generateFutureRecurringEventInstances = async (eventId: string, day
     const maxInstances = event.recurrenceCount || Number.MAX_SAFE_INTEGER;
     
     let currentDate = parseISO(event.startTime);
-    let newInstances: any[] = [];
+    const newInstances: DatabaseEventInsert[] = [];
 
     // Calculate the duration between start and end time
     const startTime = parseISO(event.startTime);
@@ -543,7 +544,7 @@ export const generateFutureRecurringEventInstances = async (eventId: string, day
     if (newInstances.length > 0) {
       const { error: insertError } = await supabase
         .from("events")
-        .insert(newInstances as any);
+        .insert(newInstances);
 
       if (insertError) {
         console.error("Error inserting recurring event instances:", insertError);
@@ -602,7 +603,7 @@ export const updateRecurringEventInstances = async (
     // Update all instances of the recurring event
     const { error } = await supabase
       .from("events")
-      .update(dbUpdates as any)
+      .update(dbUpdates)
       .eq("parent_id", parentEventId)
       .eq("user", user.id);
 

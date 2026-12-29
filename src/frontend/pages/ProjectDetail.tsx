@@ -145,9 +145,9 @@ export default function ProjectDetail() {
 
   // Ensure all required fields for ProjectDetail
   const projectForDetail = {
-    status: 'active' as 'active',
+    status: 'active' as const,
     progress: 0,
-    priority: 'medium' as 'medium',
+    priority: 'medium' as const,
     ...project,
   };
 

@@ -52,19 +52,19 @@ export function WeekView({ events, date, onEditEvent, onEventsChange }: WeekView
     })).sort((a, b) => a._parsedStart - b._parsedStart);
 
     // Build overlap groups using a sweep line
-    let layouts: { event: Event, slot: number, totalSlots: number }[] = [];
+    const layouts: { event: Event, slot: number, totalSlots: number }[] = [];
     let active: { event: ParsedEvent, slot: number }[] = [];
     for (let i = 0; i < parsed.length; i++) {
       // Remove finished events
       active = active.filter(a => a.event._parsedEnd > parsed[i]._parsedStart);
       // Find available slot
-      let used = active.map(a => a.slot);
+      const used = active.map(a => a.slot);
       let slot = 0;
       while (used.includes(slot)) slot++;
       active.push({ event: parsed[i], slot });
       // Find max overlaps in this group
-      let groupStart = parsed[i]._parsedStart;
-      let groupEnd = parsed[i]._parsedEnd;
+      const groupStart = parsed[i]._parsedStart;
+      const groupEnd = parsed[i]._parsedEnd;
       let maxOverlap = 1;
       for (let j = 0; j < parsed.length; j++) {
         if (i !== j && parsed[j]._parsedStart < groupEnd && parsed[j]._parsedEnd > groupStart) {

@@ -34,9 +34,9 @@ function getEventLayout(events: Event[]) {
   let maxOverlap = 1;
   for (let i = 0; i < parsed.length; i++) {
     let slot = 0;
-    let groupStart = parsed[i]._parsedStart;
-    let groupEnd = parsed[i]._parsedEnd;
-    let used: number[] = [];
+    const groupStart = parsed[i]._parsedStart;
+    const groupEnd = parsed[i]._parsedEnd;
+    const used: number[] = [];
     for (let j = 0; j < layouts.length; j++) {
       if (
         layouts[j].event._parsedStart < groupEnd &&

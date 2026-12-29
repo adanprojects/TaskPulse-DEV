@@ -40,7 +40,7 @@ export const ProjectNotes = forwardRef<{ handleNew: () => void }, ProjectNotesPr
   
   useEffect(() => {
     if (user?.id) {
-      fetchNotes(user.id);
+      fetchNotes();
     }
   }, [user, fetchNotes]);
   
@@ -74,7 +74,7 @@ export const ProjectNotes = forwardRef<{ handleNew: () => void }, ProjectNotesPr
       if (error) throw error;
       
       // Refresh the notes list
-      fetchNotes(user.id);
+      fetchNotes();
       
       // Reset the form
       setIsCreatingNote(false);

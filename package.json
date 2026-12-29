@@ -26,7 +26,8 @@
     "test:e2e:debug": "playwright test --config=src/tests/config/playwright.config.ts --debug",
     "test:accessibility": "vitest run src/tests/accessibility",
     "test:security": "vitest run src/tests/security",
-    "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e && npm run test:accessibility && npm run test:security"
+    "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e && npm run test:accessibility && npm run test:security",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit"
   },
   "dependencies": {
     "@directus/sdk": "^19.0.0",

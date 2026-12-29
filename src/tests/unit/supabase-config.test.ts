@@ -8,7 +8,7 @@ describe('Supabase configuration', () => {
     vi.resetModules();
     createClient.mockClear();
   });
-  afterEach(() => vi.unstubAllEnvs());
+  afterEach(() => { vi.unstubAllEnvs(); });
 
   it('uses the configured URL and public key', async () => {
     vi.stubEnv('VITE_SUPABASE_URL', ' https://example.supabase.co ');

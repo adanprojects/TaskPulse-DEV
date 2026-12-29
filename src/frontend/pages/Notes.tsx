@@ -27,7 +27,7 @@ const NotesPage: React.FC = () => {
 
   useEffect(() => {
     if (user && user.id) {
-      fetchNotes(user.id);
+      fetchNotes();
     }
   }, [user, fetchNotes]);
 
@@ -60,7 +60,7 @@ const NotesPage: React.FC = () => {
   const handleSaveNewNote = async (content: string): Promise<void> => {
     if (!content.trim()) return;
     await addNote(content);
-    fetchNotes(user.id); // refresh notes
+    fetchNotes(); // refresh notes
     setNewNoteContent("");
   };
 

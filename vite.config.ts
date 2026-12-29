@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 // Conditionally import visualizer only in production
-let visualizer: any = null;
+let visualizer = null;
 try {
   if (process.env.NODE_ENV === 'production') {
     visualizer = require('rollup-plugin-visualizer').visualizer;

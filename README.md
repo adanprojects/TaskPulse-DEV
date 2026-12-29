@@ -28,11 +28,12 @@ Vite embeds `VITE_` variables in client-side code. Set only a Supabase **public/
 ## Build and tests
 
 ```sh
+npm run typecheck
 npm run build
 npx vitest run --config vitest.oss.config.ts
 ```
 
-The focused tests exercise recurrence and Supabase configuration without connecting to a backend. The older broader test configurations include integration setup and cleanup that can access a configured Supabase project; inspect them before running and use a disposable environment. Historical test reports and the previous README's completion or compliance claims are not current verification. The full `npm run lint` currently fails on existing repository-wide lint errors; the files changed for the configuration work pass targeted lint.
+The focused tests exercise recurrence, timer integration and Supabase configuration without connecting to a backend. The older broader test configurations include integration setup and cleanup that can access a configured Supabase project; inspect them before running and use a disposable environment. Historical test reports and the previous README's completion or compliance claims are not current verification. The full `npm run lint` currently reports 139 errors and 47 warnings, down from 213 errors and 46 warnings. Most remaining errors concern explicit `any` types. Typechecking and the focused tests run in CI.
 
 ## Security and privacy
 

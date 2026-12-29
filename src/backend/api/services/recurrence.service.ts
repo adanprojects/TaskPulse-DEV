@@ -54,7 +54,7 @@ export const getNextOccurrenceDate = (
         if (selectedDayIndices.length === 0) return null;
 
         // Find the next day in the current week
-        let nextDay = selectedDayIndices.find(day => day > currentDay);
+        const nextDay = selectedDayIndices.find(day => day > currentDay);
         
         if (nextDay !== undefined) {
           // Next occurrence is in the current week

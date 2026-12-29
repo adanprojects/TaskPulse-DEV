@@ -60,8 +60,8 @@ export const GoogleCalendarSync = {
           .update({ 
             google_event_id: data.google_event_id,
             source: 'app_synced'
-          } as any)
-          .eq('id', event.id as any);
+          })
+          .eq('id', event.id);
           
         if (updateError) {
           console.error('Error updating event with Google Calendar ID:', updateError);
@@ -93,7 +93,7 @@ export const GoogleCalendarSync = {
       const { data, error } = await supabase
         .from('events')
         .select('source, google_event_id')
-        .eq('id', eventId as any)
+        .eq('id', eventId)
         .limit(1);
 
       if (error) {
@@ -107,7 +107,7 @@ export const GoogleCalendarSync = {
       }
 
       // We need to safely access the properties from the result
-      const event = data[0] as any;
+      const event = data[0];
       
       // Don't delete Google-sourced events from Google Calendar through this flow
       if (event.source === 'google') {

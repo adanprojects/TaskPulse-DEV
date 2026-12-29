@@ -14,5 +14,6 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm run typecheck
       - run: npm run build
       - run: npx vitest run --config vitest.oss.config.ts
